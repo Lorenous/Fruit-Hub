@@ -9,10 +9,12 @@ class PageViewItem extends StatelessWidget {
     required this.backgroundImage,
     required this.subTitle,
     required this.title,
+    required this.isVisibleSkip,
   });
 
   final String image, backgroundImage, subTitle;
   final Widget title;
+  final bool isVisibleSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,13 @@ class PageViewItem extends StatelessWidget {
                 left: 0,
                 child: SvgPicture.asset(image, height: 250),
               ),
-              Padding(padding: const EdgeInsets.all(16.0), child: Text('تخطي')),
+              Visibility(
+                visible: isVisibleSkip,
+                child: Padding(
+                  padding: const EdgeInsets.all(32.0),
+                  child: InkWell(onTap: () {}, child: Text('تخط')),
+                ),
+              ),
             ],
           ),
         ),
