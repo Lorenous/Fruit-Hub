@@ -1,0 +1,16 @@
+import 'package:flutter/material.dart';
+
+abstract class AppTextStyles {
+  static const TextStyle bold23 = TextStyle(
+    fontSize: 23,
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle bold16 = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle semiBold13 = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+  );
+}

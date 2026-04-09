@@ -6,6 +6,22 @@ class AppImages {
   /// assets/images/app_icon.png
   static const String imagesAppIcon = "assets/images/app_icon.png";
 
+  /// Assets for imagesBackgrounditem1
+  /// assets/images/backgrounditem1.svg
+  static const String imagesBackgrounditem1 = "assets/images/backgrounditem1.svg";
+
+  /// Assets for imagesBackgrounditem2
+  /// assets/images/backgrounditem2.svg
+  static const String imagesBackgrounditem2 = "assets/images/backgrounditem2.svg";
+
+  /// Assets for imagesImageitem1
+  /// assets/images/imageitem1.svg
+  static const String imagesImageitem1 = "assets/images/imageitem1.svg";
+
+  /// Assets for imagesImageitem2
+  /// assets/images/imageitem2.svg
+  static const String imagesImageitem2 = "assets/images/imageitem2.svg";
+
   /// Assets for imagesLogo
   /// assets/images/logo.svg
   static const String imagesLogo = "assets/images/logo.svg";
