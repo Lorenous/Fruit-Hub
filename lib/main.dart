@@ -5,9 +5,12 @@ import 'package:fruits_hub/core/services/shared_prefs_service.dart';
 import 'package:fruits_hub/core/utils/app_theme.dart';
 import 'package:fruits_hub/features/splash/presentation/views/splash_view.dart';
 import 'package:fruits_hub/generated/l10n.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SharedPrefsService.init();
   runApp(const MyApp());
 }
