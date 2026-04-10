@@ -18,6 +18,10 @@ class AppImages {
   /// assets/images/backgrounditem2.svg
   static const String imagesBackgrounditem2 = "assets/images/backgrounditem2.svg";
 
+  /// Assets for imagesCheck
+  /// assets/images/check.svg
+  static const String imagesCheck = "assets/images/check.svg";
+
   /// Assets for imagesFacebook
   /// assets/images/facebook.svg
   static const String imagesFacebook = "assets/images/facebook.svg";

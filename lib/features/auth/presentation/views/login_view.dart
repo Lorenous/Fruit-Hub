@@ -9,7 +9,11 @@ class LoginView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildCustomAppBar(context, text: 'تسجيل الدخول'),
+      appBar: buildCustomAppBar(
+        context,
+        text: 'تسجيل الدخول',
+        showBackButton: false,
+      ),
       body: const LoginViewBody(),
     );
   }
