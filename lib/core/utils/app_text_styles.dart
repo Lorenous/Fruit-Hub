@@ -9,8 +9,20 @@ abstract class AppTextStyles {
     fontSize: 16,
     fontWeight: FontWeight.w700,
   );
+  static const TextStyle bold13 = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle bold19 = TextStyle(
+    fontSize: 19,
+    fontWeight: FontWeight.w700,
+  );
   static const TextStyle semiBold13 = TextStyle(
     fontSize: 13,
+    fontWeight: FontWeight.w600,
+  );
+  static const TextStyle semiBold16 = TextStyle(
+    fontSize: 16,
     fontWeight: FontWeight.w600,
   );
 }

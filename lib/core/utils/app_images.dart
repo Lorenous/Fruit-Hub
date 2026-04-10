@@ -6,6 +6,10 @@ class AppImages {
   /// assets/images/app_icon.png
   static const String imagesAppIcon = "assets/images/app_icon.png";
 
+  /// Assets for imagesApple
+  /// assets/images/apple.svg
+  static const String imagesApple = "assets/images/apple.svg";
+
   /// Assets for imagesBackgrounditem1
   /// assets/images/backgrounditem1.svg
   static const String imagesBackgrounditem1 = "assets/images/backgrounditem1.svg";
@@ -13,6 +17,14 @@ class AppImages {
   /// Assets for imagesBackgrounditem2
   /// assets/images/backgrounditem2.svg
   static const String imagesBackgrounditem2 = "assets/images/backgrounditem2.svg";
+
+  /// Assets for imagesFacebook
+  /// assets/images/facebook.svg
+  static const String imagesFacebook = "assets/images/facebook.svg";
+
+  /// Assets for imagesGoogle
+  /// assets/images/google.svg
+  static const String imagesGoogle = "assets/images/google.svg";
 
   /// Assets for imagesImageitem1
   /// assets/images/imageitem1.svg
