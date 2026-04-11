@@ -27,7 +27,7 @@ class CustomCheckbox extends StatelessWidget {
           color: isChecked ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isChecked ? Colors.transparent : Color(0xffDDDFDF),
+            color: isChecked ? Colors.transparent : const Color(0xffDDDFDF),
           ),
         ),
         child: isChecked ? SvgPicture.asset(AppImages.imagesCheck) : null,

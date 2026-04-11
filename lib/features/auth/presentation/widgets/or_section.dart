@@ -6,7 +6,7 @@ class OrSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return const Row(
       children: [
         Expanded(child: Divider(color: Color(0xffDDDFDF), thickness: 1)),
         SizedBox(width: 16),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:fruits_hub/core/utils/app_colors.dart';
 import 'package:fruits_hub/core/utils/app_text_styles.dart';
 import 'package:fruits_hub/features/auth/presentation/views/login_view.dart';
-import 'package:fruits_hub/features/auth/presentation/views/signup_view.dart';
 
 class AlreadyHaveAccount extends StatelessWidget {
   const AlreadyHaveAccount({super.key});
@@ -18,7 +17,7 @@ class AlreadyHaveAccount extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            Navigator.pushNamed(context, LoginView.routeName);
+            Navigator.pushReplacementNamed(context, LoginView.routeName);
           },
           child: Text(
             'تسجيل دخول',

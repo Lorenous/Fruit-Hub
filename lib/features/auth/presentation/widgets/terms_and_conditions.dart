@@ -4,7 +4,8 @@ import 'package:fruits_hub/core/utils/app_text_styles.dart';
 import 'package:fruits_hub/features/auth/presentation/widgets/custom_checkbox.dart';
 
 class TermsAndConditions extends StatefulWidget {
-  const TermsAndConditions({super.key});
+  const TermsAndConditions({super.key, required this.onChanged});
+  final ValueChanged<bool> onChanged;
 
   @override
   State<TermsAndConditions> createState() => _TermsAndConditionsState();
@@ -21,11 +22,12 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
           onChanged: (value) {
             setState(() {
               isTermsAccepted = value;
+              widget.onChanged(value);
             });
           },
         ),
 
-        SizedBox(width: 16),
+        const SizedBox(width: 16),
         Expanded(
           child: Text.rich(
             TextSpan(

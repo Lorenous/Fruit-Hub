@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fruits_hub/core/services/get_it_service.dart';
 import 'package:fruits_hub/core/widgets/custom_app_bar.dart';
-import 'package:fruits_hub/features/auth/presentation/widgets/signup_view_body.dart';
+import 'package:fruits_hub/features/auth/domain/repos/auth_repo.dart';
+import 'package:fruits_hub/features/auth/presentation/cubits/signup/signup_cubit.dart';
+import 'package:fruits_hub/features/auth/presentation/widgets/signup_view_body_bloc_consumer.dart';
 
 class SignupView extends StatelessWidget {
   const SignupView({super.key});
@@ -8,9 +12,12 @@ class SignupView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: buildCustomAppBar(context, text: 'إنشاء حساب'),
-      body: SignupViewBody(),
+    return BlocProvider(
+      create: (context) => SignupCubit(authRepo: getIt<AuthRepo>()),
+      child: Scaffold(
+        appBar: buildCustomAppBar(context, text: 'إنشاء حساب'),
+        body: const SignupViewBodyBlocConsumer(),
+      ),
     );
   }
 }

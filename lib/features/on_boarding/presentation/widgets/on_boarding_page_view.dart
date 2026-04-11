@@ -22,7 +22,7 @@ class OnBoardingPageView extends StatelessWidget {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('مرحبًا بك في ', style: AppTextStyles.bold23),
+              const Text('مرحبًا بك في ', style: AppTextStyles.bold23),
               Text(
                 'HUB',
                 style: AppTextStyles.bold23.copyWith(color: AppColors.secondry),
@@ -34,7 +34,7 @@ class OnBoardingPageView extends StatelessWidget {
             ],
           ),
         ),
-        PageViewItem(
+        const PageViewItem(
           isVisibleSkip: false,
           image: AppImages.imagesImageitem2,
           backgroundImage: AppImages.imagesBackgrounditem2,

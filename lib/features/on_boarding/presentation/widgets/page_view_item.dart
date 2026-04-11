@@ -48,16 +48,16 @@ class PageViewItem extends StatelessWidget {
                         LoginView.routeName,
                       );
                     },
-                    child: Text('تخط'),
+                    child: const Text('تخط'),
                   ),
                 ),
               ),
             ],
           ),
         ),
-        SizedBox(height: 64),
+        const SizedBox(height: 64),
         title,
-        SizedBox(height: 24),
+        const SizedBox(height: 24),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 50.0),
           child: Text(

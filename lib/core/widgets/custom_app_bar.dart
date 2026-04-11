@@ -8,12 +8,13 @@ AppBar buildCustomAppBar(
   bool showBackButton = true,
 }) {
   return AppBar(
+    automaticallyImplyLeading: false,
     centerTitle: true,
     title: Text(text, style: AppTextStyles.bold19),
     leading: showBackButton
         ? IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: Icon(
+            icon: const Icon(
               Icons.arrow_back_ios_new,
               color: AppColors.mainText,
               size: 22,

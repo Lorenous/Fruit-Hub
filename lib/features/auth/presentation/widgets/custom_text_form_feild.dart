@@ -9,19 +9,31 @@ class CustomTextFormFeild extends StatelessWidget {
     this.suffixIcon,
     this.keyboardType,
     this.obscureText,
+    this.onSaved,
   });
   final String hintText;
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final bool? obscureText;
+  final void Function(String? value)? onSaved;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'هذا الحقل مطلوب';
+        }
+        return null;
+      },
+      onSaved: onSaved,
       obscureText: obscureText ?? false,
       keyboardType: keyboardType,
       decoration: InputDecoration(
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 16,
+        ),
         filled: true,
         fillColor: const Color(0xffF9FAFA),
         suffixIcon: suffixIcon,
@@ -37,7 +49,7 @@ class CustomTextFormFeild extends StatelessWidget {
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(4),
-      borderSide: BorderSide(color: Color(0xffE6E9EA), width: 1),
+      borderSide: const BorderSide(color: Color(0xffE6E9EA), width: 1),
     );
   }
 }
