@@ -65,7 +65,9 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               SocialLoginButton(
                 text: 'تسجيل بواسطة جوجل',
                 svgIcon: AppImages.imagesGoogle,
-                onPressed: () {},
+                onPressed: () {
+                  context.read<SigninCubit>().signInWithGoogle();
+                },
               ),
               const SizedBox(height: 16),
               SocialLoginButton(

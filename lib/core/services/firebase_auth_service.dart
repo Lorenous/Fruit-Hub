@@ -56,4 +56,31 @@ class FirebaseAuthService {
       throw CustomException(message: 'حدث خطأ غير متوقع');
     }
   }
+
+  Future<User> signInWithGoogle() async {
+    try {
+      final GoogleSignIn signIn = GoogleSignIn.instance;
+      await signIn.initialize();
+      final googleUser = await signIn.authenticate();
+
+      final googleAuth = googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      return userCredential.user!;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw CustomException(message: 'تم إلغاء تسجيل الدخول بواسطة جوجل');
+      } else {
+        log('FirebaseAuthException: ${e.code} - ${e.toString()}');
+        throw CustomException(message: 'حدث خطأ غير متوقع');
+      }
+    } catch (e) {
+      log('Exception: ${e.toString()}');
+      throw CustomException(message: 'حدث خطأ غير متوقع');
+    }
+  }
 }

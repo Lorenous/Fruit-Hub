@@ -50,4 +50,17 @@ class AuthRepoImpl extends AuthRepo {
       return Left(ServerFailure(message: 'An unexpected error occurred'));
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signInWithGoogle() async {
+    try {
+      var user = await firebaseAuthService.signInWithGoogle();
+      return Right(UserModel.fromFirebaseUser(user));
+    } on CustomException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    } catch (e) {
+      log('Exception: ${e.toString()}');
+      return Left(ServerFailure(message: 'An unexpected error occurred'));
+    }
+  }
 }
