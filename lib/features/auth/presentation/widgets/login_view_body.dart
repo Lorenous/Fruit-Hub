@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_hub/core/utils/app_images.dart';
@@ -70,16 +72,24 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                 },
               ),
               const SizedBox(height: 16),
-              SocialLoginButton(
-                text: 'تسجيل بواسطة أبل',
-                svgIcon: AppImages.imagesApple,
-                onPressed: () {},
-              ),
-              const SizedBox(height: 16),
+              Platform.isIOS
+                  ? Column(
+                      children: [
+                        SocialLoginButton(
+                          text: 'تسجيل بواسطة أبل',
+                          svgIcon: AppImages.imagesApple,
+                          onPressed: () {},
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                    )
+                  : const SizedBox(),
               SocialLoginButton(
                 text: 'تسجيل بواسطة فيسبوك',
                 svgIcon: AppImages.imagesFacebook,
-                onPressed: () {},
+                onPressed: () {
+                  context.read<SigninCubit>().signInWithFacebook();
+                },
               ),
               const SizedBox(height: 16),
             ],
