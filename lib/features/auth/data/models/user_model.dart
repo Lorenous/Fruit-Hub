@@ -11,4 +11,7 @@ class UserModel extends UserEntity {
       email: user.email ?? '',
     );
   }
+  factory UserModel.fromJson(Map<String, dynamic> data) {
+    return UserModel(id: data['id'], name: data['name'], email: data['email']);
+  }
 }

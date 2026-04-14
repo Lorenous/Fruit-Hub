@@ -15,4 +15,6 @@ abstract class AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithGoogle();
   Future<Either<Failure, UserEntity>> signInWithFacebok();
   Future<void> addUserData({required UserEntity user});
+  Future<UserEntity> getUserData({required String userId});
+  Future<bool> isUserExist({required String userId});
 }

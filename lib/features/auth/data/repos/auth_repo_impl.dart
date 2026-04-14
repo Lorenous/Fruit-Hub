@@ -50,7 +50,8 @@ class AuthRepoImpl extends AuthRepo {
         email: email,
         password: password,
       );
-      return Right(UserModel.fromFirebaseUser(user));
+      UserEntity userEntity = await getUserData(userId: user.uid);
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -63,7 +64,11 @@ class AuthRepoImpl extends AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithGoogle() async {
     try {
       var user = await firebaseAuthService.signInWithGoogle();
-      return Right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await isUserExist(userId: user.uid)
+          ? await getUserData(userId: user.uid)
+          : await addUserData(user: userEntity);
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -76,7 +81,9 @@ class AuthRepoImpl extends AuthRepo {
   Future<Either<Failure, UserEntity>> signInWithFacebok() async {
     try {
       var user = await firebaseAuthService.signInWithFacebook();
-      return Right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserModel.fromFirebaseUser(user);
+      addUserData(user: userEntity);
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -90,6 +97,25 @@ class AuthRepoImpl extends AuthRepo {
     await databaseService.addData(
       path: BackendEndpoints.addUserData,
       data: user.toMap(),
+      docId: user.id,
     );
+  }
+
+  @override
+  Future<UserEntity> getUserData({required String userId}) async {
+    var data = await databaseService.getData(
+      path: BackendEndpoints.getUserData,
+      docId: userId,
+    );
+    return UserModel.fromJson(data);
+  }
+
+  @override
+  Future<bool> isUserExist({required String userId}) async {
+    var isExist = await databaseService.isDataExt(
+      path: BackendEndpoints.isUserExist,
+      docId: userId,
+    );
+    return isExist;
   }
 }
