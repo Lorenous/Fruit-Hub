@@ -3,15 +3,21 @@ import 'dart:developer';
 import 'package:dartz/dartz.dart';
 import 'package:fruits_hub/core/errors/exceptions.dart';
 import 'package:fruits_hub/core/errors/failures.dart';
+import 'package:fruits_hub/core/services/database_service.dart';
 import 'package:fruits_hub/core/services/firebase_auth_service.dart';
+import 'package:fruits_hub/core/utils/backend_endpoints.dart';
 import 'package:fruits_hub/features/auth/data/models/user_model.dart';
 import 'package:fruits_hub/features/auth/domain/entities/user_entity.dart';
 import 'package:fruits_hub/features/auth/domain/repos/auth_repo.dart';
 
 class AuthRepoImpl extends AuthRepo {
   final FirebaseAuthService firebaseAuthService;
+  final DatabaseService databaseService;
 
-  AuthRepoImpl({required this.firebaseAuthService});
+  AuthRepoImpl({
+    required this.firebaseAuthService,
+    required this.databaseService,
+  });
 
   @override
   Future<Either<Failure, UserEntity>> createUserWithEmailAndPassword({
@@ -24,7 +30,9 @@ class AuthRepoImpl extends AuthRepo {
         email: email,
         password: password,
       );
-      return Right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserEntity(id: user.uid, name: name, email: email);
+      addUserData(user: userEntity);
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -75,5 +83,13 @@ class AuthRepoImpl extends AuthRepo {
       log('Exception: ${e.toString()}');
       return Left(ServerFailure(message: 'An unexpected error occurred'));
     }
+  }
+
+  @override
+  Future<void> addUserData({required UserEntity user}) async {
+    await databaseService.addData(
+      path: BackendEndpoints.addUserData,
+      data: user.toMap(),
+    );
   }
 }

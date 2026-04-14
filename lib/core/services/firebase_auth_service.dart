@@ -21,7 +21,10 @@ class FirebaseAuthService {
         throw CustomException(
           message: 'الحساب موجود بالفعل لهذا البريد الإلكتروني.',
         );
+      } else if (e.code == 'invalid-email') {
+        throw CustomException(message: ' البريد الإلكتروني غير صحيح.');
       } else {
+        log('FirebaseAuthException: ${e.code} - ${e.message}');
         throw CustomException(message: 'حدث خطأ غير متوقع');
       }
     } catch (e) {
@@ -48,6 +51,8 @@ class FirebaseAuthService {
         throw CustomException(message: 'كلمة المرور خاطئة.');
       } else if (e.code == 'invalid-email') {
         throw CustomException(message: 'البريد الإلكتروني غير صحيح.');
+      } else if (e.code == 'invalid-credential') {
+        throw CustomException(message: 'الحساب غير صحيح.');
       } else {
         log('FirebaseAuthException: ${e.code} - ${e.message}');
         throw CustomException(message: 'حدث خطأ غير متوقع');
