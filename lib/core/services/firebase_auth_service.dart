@@ -87,9 +87,8 @@ class FirebaseAuthService {
 
   Future<User> signInWithFacebook() async {
     // Trigger the sign-in flow
+    final LoginResult loginResult = await FacebookAuth.instance.login();
     try {
-      final LoginResult loginResult = await FacebookAuth.instance.login();
-
       // Create a credential from the access token
       final OAuthCredential facebookAuthCredential =
           FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
@@ -99,6 +98,9 @@ class FirebaseAuthService {
         facebookAuthCredential,
       )).user!;
     } catch (e) {
+      if (loginResult.status == LoginStatus.cancelled) {
+        throw CustomException(message: 'تم إلغاء تسجيل الدخول بواسطة فيسبوك');
+      }
       log('Exception: ${e.toString()}');
       throw CustomException(message: 'حدث خطأ غير متوقع');
     }
