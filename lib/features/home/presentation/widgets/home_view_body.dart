@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/custom_search_feild.dart';
+import 'package:fruits_hub/features/home/presentation/widgets/featured_list.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
@@ -16,6 +17,12 @@ class HomeViewBody extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: CustomSearchFeild(),
               ),
+              SizedBox(height: 12),
+              Padding(
+                padding: EdgeInsets.only(right: 16),
+                child: SizedBox(height: 160, child: FeaturedList()),
+              ),
+              SizedBox(height: 12),
             ],
           ),
         ),
