@@ -26,6 +26,10 @@ class AppImages {
   /// assets/images/facebook.svg
   static const String imagesFacebook = "assets/images/facebook.svg";
 
+  /// Assets for imagesFilter
+  /// assets/images/Filter.svg
+  static const String imagesFilter = "assets/images/Filter.svg";
+
   /// Assets for imagesGoogle
   /// assets/images/google.svg
   static const String imagesGoogle = "assets/images/google.svg";
@@ -41,6 +45,18 @@ class AppImages {
   /// Assets for imagesLogo
   /// assets/images/logo.svg
   static const String imagesLogo = "assets/images/logo.svg";
+
+  /// Assets for imagesNotification
+  /// assets/images/notification.svg
+  static const String imagesNotification = "assets/images/notification.svg";
+
+  /// Assets for imagesProfile
+  /// assets/images/Profile.png
+  static const String imagesProfile = "assets/images/Profile.png";
+
+  /// Assets for imagesSearch
+  /// assets/images/search.svg
+  static const String imagesSearch = "assets/images/search.svg";
 
   /// Assets for imagesSplashBottom
   /// assets/images/splash_bottom.svg

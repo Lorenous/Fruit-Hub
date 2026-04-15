@@ -16,6 +16,7 @@ class SignupViewBodyBlocConsumer extends StatelessWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم إنشاء الحساب بنجاح')),
           );
+          Navigator.pop(context);
         }
         if (state is SignupFailure) {
           buildErrorSnackBar(context, state.errorMessage);
