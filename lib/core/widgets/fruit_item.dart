@@ -3,8 +3,8 @@ import 'package:fruits_hub/core/utils/app_colors.dart';
 import 'package:fruits_hub/core/utils/app_images.dart';
 import 'package:fruits_hub/core/utils/app_text_styles.dart';
 
-class BestSellItem extends StatelessWidget {
-  const BestSellItem({super.key});
+class FruitItem extends StatelessWidget {
+  const FruitItem({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,39 +63,6 @@ class BestSellItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  // ListTile(
-                  //   contentPadding: EdgeInsets.zero,
-                  //   title: const Text('بطيخ', style: AppTextStyles.semiBold13),
-                  //   subtitle: Row(
-                  //     children: [
-                  //       Text(
-                  //         '20جنية',
-                  //         style: AppTextStyles.bold13.copyWith(
-                  //           color: AppColors.secondry,
-                  //         ),
-                  //       ),
-                  //       Text(
-                  //         ' / الكيلو',
-                  //         style: AppTextStyles.semiBold13.copyWith(
-                  //           color: AppColors.lightSecondry,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  //   trailing: ElevatedButton(
-                  //     style: ElevatedButton.styleFrom(
-                  //       backgroundColor: AppColors.primary,
-                  //       padding: const EdgeInsets.all(10),
-                  //       shape: const CircleBorder(),
-                  //     ),
-                  //     onPressed: () {},
-                  //     child: const Icon(
-                  //       Icons.add,
-                  //       size: 24,
-                  //       color: Colors.white,
-                  //     ),
-                  //   ),
-                  // ),
                 ],
               ),
             ),

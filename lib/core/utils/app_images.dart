@@ -18,6 +18,14 @@ class AppImages {
   /// assets/images/backgrounditem2.svg
   static const String imagesBackgrounditem2 = "assets/images/backgrounditem2.svg";
 
+  /// Assets for imagesCartFilled
+  /// assets/images/cart_filled.svg
+  static const String imagesCartFilled = "assets/images/cart_filled.svg";
+
+  /// Assets for imagesCartOutlined
+  /// assets/images/cart_outlined.svg
+  static const String imagesCartOutlined = "assets/images/cart_outlined.svg";
+
   /// Assets for imagesCheck
   /// assets/images/check.svg
   static const String imagesCheck = "assets/images/check.svg";
@@ -37,6 +45,14 @@ class AppImages {
   /// Assets for imagesGoogle
   /// assets/images/google.svg
   static const String imagesGoogle = "assets/images/google.svg";
+
+  /// Assets for imagesHomeFilled
+  /// assets/images/home_filled.svg
+  static const String imagesHomeFilled = "assets/images/home_filled.svg";
+
+  /// Assets for imagesHomeOutlined
+  /// assets/images/home_outlined.svg
+  static const String imagesHomeOutlined = "assets/images/home_outlined.svg";
 
   /// Assets for imagesImageitem1
   /// assets/images/imageitem1.svg
@@ -58,6 +74,14 @@ class AppImages {
   /// assets/images/notification.svg
   static const String imagesNotification = "assets/images/notification.svg";
 
+  /// Assets for imagesProductsFilled
+  /// assets/images/products_filled.svg
+  static const String imagesProductsFilled = "assets/images/products_filled.svg";
+
+  /// Assets for imagesProductsOutlined
+  /// assets/images/products_outlined.svg
+  static const String imagesProductsOutlined = "assets/images/products_outlined.svg";
+
   /// Assets for imagesProfile
   /// assets/images/Profile.png
   static const String imagesProfile = "assets/images/Profile.png";
@@ -73,5 +97,13 @@ class AppImages {
   /// Assets for imagesSplashPlant
   /// assets/images/splash_plant.svg
   static const String imagesSplashPlant = "assets/images/splash_plant.svg";
+
+  /// Assets for imagesUserFilled
+  /// assets/images/user_filled.svg
+  static const String imagesUserFilled = "assets/images/user_filled.svg";
+
+  /// Assets for imagesUserOutlined
+  /// assets/images/user_outlined.svg
+  static const String imagesUserOutlined = "assets/images/user_outlined.svg";
 }
 

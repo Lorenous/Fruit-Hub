@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/build_home_app_bar.dart';
+import 'package:fruits_hub/features/home/presentation/widgets/home_bottom_navigation_bar.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/home_view_body.dart';
 
 class HomeView extends StatelessWidget {
@@ -8,6 +9,10 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: buildHomeAppBar(), body: const HomeViewBody());
+    return Scaffold(
+      appBar: buildHomeAppBar(),
+      body: const HomeViewBody(),
+      bottomNavigationBar: const HomeBottomNavigationBar(),
+    );
   }
 }

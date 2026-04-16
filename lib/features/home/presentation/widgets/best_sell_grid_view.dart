@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fruits_hub/features/home/presentation/widgets/best_sell_item.dart';
+import 'package:fruits_hub/core/widgets/fruit_item.dart';
 
 class BestSellGridView extends StatelessWidget {
   const BestSellGridView({super.key});
@@ -15,7 +15,7 @@ class BestSellGridView extends StatelessWidget {
       ),
       itemCount: 10,
       itemBuilder: (context, index) {
-        return const BestSellItem();
+        return const FruitItem();
       },
     );
   }
