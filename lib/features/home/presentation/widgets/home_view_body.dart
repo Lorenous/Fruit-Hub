@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fruits_hub/core/utils/app_text_styles.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/best_sell_grid_view.dart';
+import 'package:fruits_hub/features/home/presentation/widgets/best_sell_heading.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/custom_search_feild.dart';
 import 'package:fruits_hub/features/home/presentation/widgets/featured_list.dart';
 
@@ -27,13 +27,7 @@ class HomeViewBody extends StatelessWidget {
               SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('الأكثر مبيعًا', style: AppTextStyles.bold16),
-                    Text('المزيد', style: AppTextStyles.regular13),
-                  ],
-                ),
+                child: BestSellHeading(),
               ),
               SizedBox(height: 8),
             ],

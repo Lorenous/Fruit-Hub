@@ -37,7 +37,7 @@ class _HomeBottomNavigationBarState extends State<HomeBottomNavigationBar> {
           var index = e.key;
           var entity = e.value;
           return Expanded(
-            flex: _selectedIndex == index ? 3 : 2,
+            flex: _selectedIndex == index ? 5 : 4,
             child: HomeNavBarItem(
               isSelected: _selectedIndex == index,
               homeBottomBarEntity: entity,

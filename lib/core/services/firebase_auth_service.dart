@@ -110,4 +110,8 @@ class FirebaseAuthService {
       throw CustomException(message: 'حدث خطأ غير متوقع');
     }
   }
+
+  bool isLoggedIn() {
+    return FirebaseAuth.instance.currentUser != null;
+  }
 }

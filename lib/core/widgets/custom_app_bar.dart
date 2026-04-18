@@ -6,8 +6,10 @@ AppBar buildCustomAppBar(
   BuildContext context, {
   required String text,
   bool showBackButton = true,
+  List<Widget>? actions,
 }) {
   return AppBar(
+    actions: actions,
     automaticallyImplyLeading: false,
     centerTitle: true,
     title: Text(text, style: AppTextStyles.bold19),
