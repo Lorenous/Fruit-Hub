@@ -13,4 +13,12 @@ class SharedPrefsService {
   static bool getOnBoardingSeen() {
     return _prefs.getBool('onBoardingSeen') ?? false;
   }
+
+  static Future<void> saveUserData({required String value}) async {
+    await _prefs.setString('save-user', value);
+  }
+
+  static String getUserData() {
+    return _prefs.getString('save-user') ?? '';
+  }
 }

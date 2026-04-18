@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
@@ -5,6 +6,7 @@ import 'package:fruits_hub/core/errors/exceptions.dart';
 import 'package:fruits_hub/core/errors/failures.dart';
 import 'package:fruits_hub/core/services/database_service.dart';
 import 'package:fruits_hub/core/services/firebase_auth_service.dart';
+import 'package:fruits_hub/core/services/shared_prefs_service.dart';
 import 'package:fruits_hub/core/utils/backend_endpoints.dart';
 import 'package:fruits_hub/features/auth/data/models/user_model.dart';
 import 'package:fruits_hub/features/auth/domain/entities/user_entity.dart';
@@ -51,6 +53,7 @@ class AuthRepoImpl extends AuthRepo {
         password: password,
       );
       UserEntity userEntity = await getUserData(userId: user.uid);
+      saveUserData(user: userEntity);
       return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
@@ -65,9 +68,14 @@ class AuthRepoImpl extends AuthRepo {
     try {
       var user = await firebaseAuthService.signInWithGoogle();
       var userEntity = UserModel.fromFirebaseUser(user);
-      await isUserExist(userId: user.uid)
-          ? await getUserData(userId: user.uid)
-          : await addUserData(user: userEntity);
+      if (await isUserExist(userId: user.uid)) {
+        await getUserData(userId: user.uid);
+        saveUserData(user: userEntity);
+      } else {
+        await addUserData(user: userEntity);
+        saveUserData(user: userEntity);
+      }
+
       return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
@@ -82,7 +90,13 @@ class AuthRepoImpl extends AuthRepo {
     try {
       var user = await firebaseAuthService.signInWithFacebook();
       var userEntity = UserModel.fromFirebaseUser(user);
-      addUserData(user: userEntity);
+      if (await isUserExist(userId: user.uid)) {
+        await getUserData(userId: user.uid);
+        saveUserData(user: userEntity);
+      } else {
+        await addUserData(user: userEntity);
+        saveUserData(user: userEntity);
+      }
       return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
@@ -96,7 +110,7 @@ class AuthRepoImpl extends AuthRepo {
   Future<void> addUserData({required UserEntity user}) async {
     await databaseService.addData(
       path: BackendEndpoints.addUserData,
-      data: user.toMap(),
+      data: UserModel.fromUserEntity(user).toMap(),
       docId: user.id,
     );
   }
@@ -117,5 +131,11 @@ class AuthRepoImpl extends AuthRepo {
       docId: userId,
     );
     return isExist;
+  }
+
+  @override
+  Future<void> saveUserData({required UserEntity user}) async {
+    var jsonData = jsonEncode(UserModel.fromUserEntity(user).toMap());
+    await SharedPrefsService.saveUserData(value: jsonData);
   }
 }

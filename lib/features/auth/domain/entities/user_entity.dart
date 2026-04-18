@@ -4,8 +4,4 @@ class UserEntity {
   final String email;
 
   UserEntity({required this.id, required this.name, required this.email});
-
-  Map<String, dynamic> toMap() {
-    return {'name': name, 'id': id, "email": email};
-  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_hub/core/services/firebase_auth_service.dart';
 import 'package:fruits_hub/core/services/shared_prefs_service.dart';
 import 'package:fruits_hub/core/utils/app_images.dart';
 import 'package:fruits_hub/features/auth/presentation/views/login_view.dart';
@@ -37,11 +38,14 @@ class _SplashViewBodyState extends State<SplashViewBody> {
 
   void excuteNavigation() {
     Future.delayed(const Duration(seconds: 3), () {
+      var isLogged = FirebaseAuthService().isLoggedIn();
       Navigator.pushReplacementNamed(
         // ignore: use_build_context_synchronously
         context,
         SharedPrefsService.getOnBoardingSeen()
-            ? LoginView.routeName
+            ? isLogged
+                  ? LoginView.routeName
+                  : LoginView.routeName
             : OnBoardingView.routeName,
       );
     });

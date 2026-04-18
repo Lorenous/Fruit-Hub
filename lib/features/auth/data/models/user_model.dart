@@ -14,4 +14,10 @@ class UserModel extends UserEntity {
   factory UserModel.fromJson(Map<String, dynamic> data) {
     return UserModel(id: data['id'], name: data['name'], email: data['email']);
   }
+  factory UserModel.fromUserEntity(UserEntity user) {
+    return UserModel(id: user.id, name: user.name, email: user.email);
+  }
+  Map<String, dynamic> toMap() {
+    return {'name': name, 'id': id, "email": email};
+  }
 }
